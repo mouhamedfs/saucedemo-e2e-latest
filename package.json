@@ -1,0 +1,15 @@
+{
+  "name": "saucedemo-e2e",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:pr": "playwright test --grep @pr",
+    "liste": "playwright test --list"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.60.0",
+    "@types/node": "^22.19.19",
+    "ajv": "^8.20.0",
+    "typescript": "^5.9.3"
+  }
+}
