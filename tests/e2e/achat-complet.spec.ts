@@ -22,6 +22,8 @@ test('Acheter un produit, du panier à la confirmation', { tag: ['@pr', '@critiq
   await test.step('Vérifier le récapitulatif', async () => {
     await expect(recapitulatif.noms).toHaveText([achat.produit.nom]);
     await expect(recapitulatif.prix).toHaveText([achat.produit.prix]);
+    await expect(recapitulatif.sousTotalText).toHaveText(achat.sousTotal);
+    await expect(recapitulatif.taxeText).toHaveText(achat.taxe);
     await expect(recapitulatif.totalText).toHaveText(achat.total);
   });
 

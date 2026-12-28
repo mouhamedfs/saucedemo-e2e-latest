@@ -1,6 +1,8 @@
 {
   "acheteur": { "prenom": "Jean", "nom": "Test", "codePostal": "75001" },
   "produit": "Sauce Labs Backpack",
+  "sousTotal": "Item total: $29.99",
+  "taxe": "Tax: $2.40",
   "total": "Total: $32.39",
   "produitRetire": "Sauce Labs Backpack",
   "produitGarde": "Sauce Labs Bike Light"

@@ -5,6 +5,8 @@
   "required": [
     "acheteur",
     "produit",
+    "sousTotal",
+    "taxe",
     "total",
     "produitRetire",
     "produitGarde"
@@ -34,6 +36,14 @@
       }
     },
     "produit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sousTotal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxe": {
       "type": "string",
       "minLength": 1
     },
