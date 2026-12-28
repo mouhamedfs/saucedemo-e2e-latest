@@ -31,7 +31,7 @@ Les variables à remplir sont listées dans [`.env.example`](.env.example).
 
 ```
 tests/
-  setup/            préparation de la session de chaque compte (lancée avant tout le reste)
+  setup/            préparation de la session du compte standard (lancée avant tout le reste)
   e2e/              un fichier par parcours critique, joué par l'écran
 pages/              une page objet par écran traversé : ses éléments et ses gestes
 fixtures/           ce que reçoit un test, prêt à l'emploi
@@ -77,8 +77,11 @@ Ils viennent du client (fiche de cadrage).
 | `connexion-profils` | Se connecter avec chaque profil et vérifier son comportement | standard_user arrive sur la page « Products » avec 6 produits ; locked_out_user reste sur la page de connexion avec « Epic sadface: Sorry, this user has been locked out. » ; les quatre autres profils arrivent sur « Products » et chacun montre son défaut connu. | `tests/e2e/connexion-profils.spec.ts` |
 | `liste-produits` | Lister les produits avec leur nom, leur prix et un bouton utilisable | La liste montre exactement les 6 produits du catalogue, chacun avec son nom et son prix ; cliquer sur « Add to cart » change le bouton en « Remove » et le compteur du panier augmente de un. | `tests/e2e/liste-produits.spec.ts` |
 | `tri-produits` | Trier les produits par nom et par prix | Pour « Name (A to Z) », « Name (Z to A) », « Price (low to high) » et « Price (high to low) », les 6 produits restent présents et sont dans l’ordre choisi. | `tests/e2e/tri-produits.spec.ts` |
-| `achat-complet` | Acheter un produit, du panier à la confirmation | Le récapitulatif montre le produit choisi, son prix, le sous-total, la taxe et le total, puis la page finale affiche « Thank you for your order! » et « Your order has been dispatched, and will arrive just as fast as the pony can get there! ». | `tests/e2e/achat-complet.spec.ts` |
+| `achat-complet` | Acheter un produit, du panier à la confirmation | Le récapitulatif montre le produit choisi et son prix, puis la page finale affiche « Thank you for your order! » et « Your order has been dispatched, and will arrive just as fast as the pony can get there! ». | `tests/e2e/achat-complet.spec.ts` |
 | `suppression-panier` | Supprimer un produit du panier | Le produit supprimé n’est plus dans le panier, l’autre y reste avec son prix, et le compteur du panier passe de 2 à 1. | `tests/e2e/suppression-panier.spec.ts` |
+
+Les tests vérifient un peu plus que ces phrases : la description et l'image de chaque produit, et le sous-total, la taxe et
+le total de la commande.
 
 ## Isolation des données
 
@@ -102,27 +105,26 @@ tests. Les tags s'écrivent en clair dans le fichier, pour se lire sans lancer l
 
 La CI choisie (`github-actions`) lance `@pr` sur chaque PR, et `@pr` et `@regression` chaque nuit. Les secrets à déclarer sont les
 mêmes variables que `.env.example`. Aucune relance automatique d'un test qui échoue (`retries: 0`) : un test
-instable se répare, ou part en `test.fixme` avec sa raison.
+instable se répare, ou part en `test.fixme` avec sa raison. Aucun test n'est encore `@regression` : la nuit rejoue donc
+les mêmes tests que les PR. Une PR venue d'un fork ne reçoit pas les secrets : sa CI échoue.
+
+**Les rapports publiés par la CI contiennent le mot de passe saisi.** C'est sans gravité ici, car SauceDemo l'affiche sur sa
+page de connexion. Avec un vrai mot de passe, il ne faudrait pas les publier.
 
 ## Ce qu'il faut savoir sur l'application
 
 - **La session dure 10 minutes.** Le projet `setup` la réutilise s'il lui reste plus de 5 minutes, sinon il se reconnecte.
 - **Les profils défectueux le sont exprès.** Leurs tests vérifient le défaut connu : ils échouent s'il disparaît.
 - **Les prix de `visual_user` sont tirés au hasard** à chaque chargement : le test vérifie qu'ils diffèrent du
-  catalogue, jamais une valeur.
+  catalogue, jamais une valeur. Un seul peut coïncider, par hasard.
 - **`performance_glitch_user`** : la liste doit mettre plus de 4 s et moins de 15 s (`data/profils.json`).
 - **L'ordre d'arrivée est déjà « Name (A to Z) »** : ce tri se vérifie après un autre.
 - **Deux produits coûtent $15.99** : pour un tri par prix, seule la suite des prix est imposée.
 
 ## Défauts vus et non testés
 
-Le client a choisi de vérifier **un seul défaut par profil**. Ces autres défauts, eux aussi voulus par le site de
-démonstration, ont été vus en enregistrant les parcours. Aucun test ne les surveille :
-
-- `problem_user` : trois tris ne changent pas l'ordre, trois produits ne s'ajoutent pas au panier, « Remove » est sans
-  effet, et le nom de famille ne peut pas être saisi, ce qui bloque la commande ;
-- `error_user` : trois produits ne s'ajoutent pas au panier, « Remove » est sans effet, et « Finish » ne termine pas la
-  commande.
+Le client a choisi de vérifier **un seul défaut par profil**. Les autres défauts vus sont dans [`CONSTATS.md`](CONSTATS.md),
+et aucun test ne les surveille.
 
 ## Ajouter un test
 

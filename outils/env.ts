@@ -11,7 +11,6 @@ export function requiredEnv(name: string): string {
 }
 
 export const BASE_URL = requiredEnv('BASE_URL');
-export const API_URL = BASE_URL;
 
 /** Comptes de test par rôle, lus à l'usage (jamais au chargement : un rôle inutilisé n'exige rien). */
 export const comptes = {

@@ -54,12 +54,20 @@ export class ProduitsPage extends BasePage {
     await this.panierLink.click();
   }
 
-  /** Nom et prix de chaque ligne, dans l'ordre affiché : le prix est lu sur la ligne de son produit. */
-  async lireProduits(): Promise<{ nom: string; prix: string }[]> {
+  /** Image d'un produit, retrouvée par son nom sur la ligne du produit. */
+  image(produit: string): Locator {
+    return this.ligne(produit).getByRole('img', { name: produit, exact: true });
+  }
+
+  /** Ce que montre chaque ligne, dans l'ordre affiché : tout est lu sur la ligne du produit. */
+  async lireProduits(): Promise<{ nom: string; prix: string; description: string; image: string }[]> {
     return this.lignes.evaluateAll((lignes) =>
       lignes.map((ligne) => ({
         nom: ligne.querySelector('[data-test="inventory-item-name"]')?.textContent ?? '',
         prix: ligne.querySelector('[data-test="inventory-item-price"]')?.textContent ?? '',
+        description: ligne.querySelector('[data-test="inventory-item-desc"]')?.textContent ?? '',
+        // « /assets/<nom>-<empreinte de 8 caractères>.jpg » : seul <nom> est stable d'une publication à l'autre.
+        image: (ligne.querySelector('img')?.getAttribute('src') ?? '').replace(/^.*\//, '').replace(/-.{8}\.\w+$/, ''),
       })),
     );
   }

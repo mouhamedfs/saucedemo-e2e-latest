@@ -13,7 +13,7 @@ personne ou par un agent (Claude Code, Cursor, Copilot, Codex). Pour écrire un 
    en commentaire dans le test. Une action confirmée à l'écran se vérifie dans la ressource créée, et la
    ressource doit être nouvelle (son identifiant, ou un compte qui augmente de un).
 2. **Jamais d'assertion affaiblie pour faire passer un test.** Un test qu'on ne sait pas rendre fiable part
-   en `test.fixme('raison')`.
+   en `test.fixme(true, 'raison')`.
 3. **Aucun retry, aucun délai fixe** (`waitForTimeout`). On attend ce qui rend l'écran juste. La suite
    tourne en parallèle : des erreurs qui n'apparaissent qu'à plusieurs tests simultanés sont un défaut de
    l'application, à reproduire dans son propre test (`test.fail`) et à écrire dans `CONSTATS.md`. Pas de
@@ -88,6 +88,6 @@ L'application SauceDemo **n'a pas d'API** (confirmé par le client) : la session
 
 - Les dossiers et outils d'API cités plus haut (`openapi/`, `tests/api/`, `fixtures/api.ts`, `terrains-api/`,
   `scripts/donnees-restantes.ts`) n'existent pas ici. Les règles 6, 7, 12 et 13 s'appliquent à l'écran seul.
-- Rien à créer ni à ranger : chaque test part d'un navigateur neuf. Après une action qui écrit, vérifie l'écran, puis
-  recharge la page et vérifie encore.
+- Rien à créer ni à ranger : chaque test part d'un navigateur neuf. Un nouveau test qui change le panier vérifie l'écran,
+  puis recharge la page et vérifie encore (modèle : `tests/e2e/suppression-panier.spec.ts`).
 - Si l'application reçoit un jour une API, ces règles s'appliquent en entier.

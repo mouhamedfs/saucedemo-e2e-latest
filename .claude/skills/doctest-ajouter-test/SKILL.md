@@ -101,7 +101,7 @@ traite la suite comme une autre suite et dis-le dans ta note.
 
 Le test révèle un comportement faux ? Reproduis-le par un vrai appel, puis écris-le dans `CONSTATS.md`
 (ce qui est attendu, ce qui arrive, la réponse obtenue). Le test décrit le **bon** comportement et porte
-`test.fail('constat n° X')`. Une faille de sécurité n'est jamais figée par un test qui « réussit ».
+`test.fail(true, 'constat n° X')`. Une faille de sécurité n'est jamais figée par un test qui « réussit ».
 
 ## Sur une autre suite
 
@@ -135,19 +135,19 @@ dans le style de la suite. Ce skill n’impose pas `data/*.json` et leurs schém
 - **Le parcours et son résultat attendu viennent du client.** Ni le crawl de l'application, ni ta déduction,
   ni ce que l'écran affiche aujourd'hui ne les remplacent. Arrête-toi et demande si l'un des deux manque.
 - **Jamais d’assertion affaiblie** pour faire passer un test. Un test que tu ne sais pas faire passer
-  se pose en `test.fixme('raison')`.
+  se pose en `test.fixme(true, 'raison')`.
 - **Rien n'est écrit chez le client sans accord du client** : formulaire, compte, commande, PR, message. Un
   test qui crée des données le fait sur l'environnement de test prévu, jamais sur la production.
 - **Un défaut de l’application trouvé en écrivant le test** : reproduis-le par un vrai appel, note-le pour le
   client (ce qui est attendu, ce qui arrive), et écris le test du **bon** comportement avec
-  `test.fail('raison')`. Une faille de sécurité n'est jamais figée par un test qui « réussit » : signale-la.
+  `test.fail(true, 'raison')`. Une faille de sécurité n'est jamais figée par un test qui « réussit » : signale-la.
 - **Dis ce qui n’est pas vérifié** : ce que tu n'as pas lancé, pas lu, ou supposé.
 
 ### Preuve (règle Q6)
 
 ```bash
 npx playwright test <fichier> --repeat-each=3 --retries=0
-npx tsx scripts/donnees-restantes.ts   # suite du Setup seulement
+npx tsx scripts/donnees-restantes.ts   # seulement si ce script existe (absent d'une suite sans API)
 ```
 
 **Le test rougit quand on retire son action** : commente le geste qui provoque le résultat attendu
@@ -155,5 +155,5 @@ npx tsx scripts/donnees-restantes.ts   # suite du Setup seulement
 geste. Un test qui reste vert sans son action ne prouve rien : renforce-le ou ne le livre pas.
 
 Attendu : 3 sur 3, aucune donnée restée (sur une autre suite : le contrôle de données restantes que la
-suite a, sinon dis qu'il n'y en a pas). Sinon : cause trouvée et corrigée, ou `test.fixme('raison')`. Donne les
+suite a, sinon dis qu'il n'y en a pas). Sinon : cause trouvée et corrigée, ou `test.fixme(true, 'raison')`. Donne les
 commandes et leur sortie, et dis ce qui n'a pas été vérifié.

@@ -15,7 +15,9 @@
         "additionalProperties": false,
         "required": [
           "nom",
-          "prix"
+          "prix",
+          "description",
+          "image"
         ],
         "properties": {
           "nom": {
@@ -25,6 +27,14 @@
           "prix": {
             "type": "string",
             "pattern": "^\\$\\d+\\.\\d{2}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }

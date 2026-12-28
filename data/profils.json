@@ -1,4 +1,5 @@
 {
   "imageErreur": "sl-404",
+  "motifPrix": "^\\$\\d+(\\.\\d{1,2})?$",
   "lenteur": { "minimumMs": 4000, "maximumMs": 15000 }
 }

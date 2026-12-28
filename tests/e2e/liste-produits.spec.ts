@@ -6,8 +6,9 @@ test('La liste montre les produits du catalogue, et chacun s’ajoute au panier'
     await expect(produits.titreText).toHaveText(textes.titreProduits);
   });
 
-  await test.step('Vérifier chaque nom et chaque prix', async () => {
+  await test.step('Vérifier le nom, le prix, la description et l’image de chaque produit', async () => {
     await expect.poll(() => produits.lireProduits()).toEqual(catalogue);
+    for (const produit of catalogue) await expect(produits.image(produit.nom)).toBeVisible();
   });
 
   await test.step('Cliquer sur « Add to cart » pour chaque produit', async () => {

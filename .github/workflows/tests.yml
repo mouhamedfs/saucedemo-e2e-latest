@@ -15,7 +15,7 @@ concurrency:
 jobs:
   tests:
     # Image fixée : la dernière image Ubuntu de GitHub (26.04 en décembre 2026) peut être inconnue de la version
-    # figée de Playwright (retour #58 du Setup Vikunja).
+    # figée de Playwright.
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:

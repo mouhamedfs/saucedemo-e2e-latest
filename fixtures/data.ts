@@ -1,7 +1,8 @@
 import { test as base } from '@playwright/test';
 import { chargerData } from '../outils/chargement-data';
 
-export type Produit = { nom: string; prix: string };
+/** `image` : nom du fichier sans l'empreinte ajoutée à chaque publication du site. */
+export type Produit = { nom: string; prix: string; description: string; image: string };
 export type Acheteur = { prenom: string; nom: string; codePostal: string };
 export type Textes = {
   titreProduits: string;

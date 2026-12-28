@@ -48,13 +48,16 @@ test.describe('Se connecter avec chaque profil et vérifier son comportement', {
     await expect.poll(() => produits.alertes).toEqual([textes.alerteTri]);
   });
 
-  test('visual_user voit des prix qui ne sont pas ceux du catalogue', async ({ connexion, produits, comptes, catalogue, textes }) => {
+  test('visual_user voit des prix qui ne sont pas ceux du catalogue', async ({ connexion, produits, comptes, catalogue, textes, profils }) => {
     await connexion.seConnecter(comptes.visual());
     await expect(produits.titreText).toHaveText(textes.titreProduits);
     await expect(produits.lignes).toHaveCount(catalogue.length);
     const affiches = await produits.lireProduits();
     expect(affiches.map((p) => p.nom)).toEqual(catalogue.map((p) => p.nom));
-    // Les prix sont tirés au hasard à chaque chargement : aucun n'est figé, seul l'écart au catalogue est vérifié.
-    expect(affiches.map((p) => p.prix)).not.toEqual(catalogue.map((p) => p.prix));
+    // Les prix sont tirés au hasard à chaque chargement : aucun n'est figé. L'un d'eux peut tomber par hasard sur le vrai
+    // prix (vu une fois sur 12 chargements) : un seul est donc toléré.
+    for (const { nom, prix } of affiches) expect(prix, `prix affiché de ${nom}`).toMatch(new RegExp(profils.motifPrix));
+    const faux = affiches.filter((p, i) => p.prix !== catalogue[i].prix);
+    expect(faux.length, 'nombre de prix différents du catalogue').toBeGreaterThanOrEqual(catalogue.length - 1);
   });
 });
