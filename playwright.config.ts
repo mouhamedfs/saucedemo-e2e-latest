@@ -25,6 +25,6 @@ export default defineConfig({
     // Connexion une fois par rôle (tests/setup/<rôle>.setup.ts), session dans .auth/ (ignoré par Git). Sur un refus
     // 429, outils/http.ts attend la fin de la limite (jusqu'à 90 s) : le délai du projet le couvre, avec une marge.
     { name: 'setup', testMatch: /.*\.setup\.ts/, timeout: 180_000 },
-    { name: 'e2e', testDir: './tests/e2e', dependencies: ['setup'] },
+    { name: 'e2e', testDir: './tests/e2e', dependencies: ['setup'], use: { storageState: '.auth/standard.json' } },
   ],
 });

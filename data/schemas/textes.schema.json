@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "titreProduits",
+    "boutonAjouter",
+    "boutonRetirer",
+    "compteBloque",
+    "alerteTri",
+    "commandeTitre",
+    "commandeTexte",
+    "tris"
+  ],
+  "properties": {
+    "titreProduits": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boutonAjouter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boutonRetirer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compteBloque": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alerteTri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commandeTitre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commandeTexte": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tris": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nomCroissant",
+        "nomDecroissant",
+        "prixCroissant",
+        "prixDecroissant"
+      ],
+      "properties": {
+        "nomCroissant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nomDecroissant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prixCroissant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prixDecroissant": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

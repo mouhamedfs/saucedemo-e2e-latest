@@ -1,0 +1,7 @@
+{
+  "acheteur": { "prenom": "Jean", "nom": "Test", "codePostal": "75001" },
+  "produit": "Sauce Labs Backpack",
+  "total": "Total: $32.39",
+  "produitRetire": "Sauce Labs Backpack",
+  "produitGarde": "Sauce Labs Bike Light"
+}

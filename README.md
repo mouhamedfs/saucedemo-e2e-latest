@@ -23,9 +23,8 @@ npx playwright test
 | `npx playwright test --grep @pr` | les tests de chaque PR |
 | `npx playwright test --grep @journey-connexion-profils` | un parcours seul |
 | `npx playwright show-report` | le rapport du dernier passage |
-| `npx tsx scripts/donnees-restantes.ts` | les données de test restées dans l'application, doit rendre `Total : 0` (script écrit en passe 2) |
 
-Les variables à remplir sont listées dans [`.env.example`](.env.example). `npx tsx` télécharge `tsx` au premier lancement.
+Les variables à remplir sont listées dans [`.env.example`](.env.example).
 
 ## Structure du projet
 
@@ -37,38 +36,35 @@ pages/              une page objet par écran traversé : ses éléments et ses 
 fixtures/           ce que reçoit un test, prêt à l'emploi
   e2e.ts           les points d'entrée : un test importe l'un ou l'autre, rien d'autre
   pages.ts          toutes les pages objets
-  roles.ts          les comptes : accès à l'API, vérifications côté serveur
-  parcours/         les données préparées (puis rangées) de chaque parcours
-outils/             le reste : appels HTTP, session, dates, double authentification…
+  roles.ts          les comptes, et le blocage de la télémétrie
+  data.ts           le catalogue et les textes attendus
+  parcours/         les valeurs attendues de chaque parcours
+outils/             le reste : variables d’environnement, chargement des jeux de données
 data/               les jeux de données, un JSON par domaine, vérifié par son schéma (data/schemas/)
-scripts/            données restées
 ```
 
 Trois règles tiennent l'ensemble :
 
 1. **Aucune donnée en dur.** Les titres, préfixes et libellés de l'interface viennent de `data/`. Les secrets
    viennent des variables d'environnement.
-2. **Chaque test range ce qu'il crée**, même s'il échoue. Toutes les données de test portent le même préfixe.
-3. **L'écran ne suffit pas.** Un test d'écran relit toujours le résultat dans l'application. Un message
-   « c'est fait » à l'écran ne prouve pas que c'est enregistré.
+2. **Chaque test part d'un navigateur neuf.** Le panier et la session y vivent : rien n'est à ranger.
+3. **La valeur attendue vient de `data/`**, jamais de ce que la page affiche.
 
 ## Comment un test est construit : un exemple suivi de bout en bout
 
-Exemple : le parcours `connexion-profils` (`tests/e2e/connexion-profils.spec.ts`). *(À compléter en passe 2 avec le
-premier parcours écrit : ses étapes, d'où vient chaque nom reçu, la page objet, la vérification côté serveur, le
-rangement.)*
+Exemple : le parcours `suppression-panier` (`tests/e2e/suppression-panier.spec.ts`).
 
-1. **Le test** déclare ce qu'il reçoit et déroule les étapes du parcours, chacune dans un `test.step` nommé.
-2. **Chaque nom reçu vient d'une fixture** : `page`, les pages objets (`fixtures/pages.ts`), les comptes et les
-   vérifications côté serveur (`fixtures/roles.ts`), les données préparées (`fixtures/parcours/connexion-profils.ts`, passe 2).
+1. **Le test** reçoit `produits`, `panier` et `suppression`, et déroule ses étapes, chacune dans un `test.step` nommé.
+2. **Chaque nom reçu vient d'une fixture** : les pages objets (`fixtures/pages.ts`) et les valeurs attendues
+   (`fixtures/parcours/suppression-panier.ts`), lues dans `data/commande.json` et `data/catalogue.json`.
 3. **La page objet cache les détails de l'écran** : le test ne voit jamais un sélecteur.
-4. **La vérification lit le serveur**, et dit en clair ce qui manquait.
-5. **La fixture du parcours range après le test**, même s'il a échoué.
+4. **La vérification** : le produit retiré a disparu, l'autre reste avec son prix, le compteur passe de 2 à 1, et tout
+   reste juste après un rechargement.
 
 **Écrire un nouveau parcours**, dans cet ordre :
 1. les pages objets manquantes dans `pages/`, ajoutées à `fixtures/pages.ts` ;
 2. les données dans `data/<domaine>.json` et leur schéma ;
-3. une fixture dans `fixtures/parcours/<id>.ts` qui prépare et range, ajoutée à `fixtures/e2e.ts` ;
+3. une fixture dans `fixtures/parcours/<id>.ts` qui donne les valeurs attendues, ajoutée à `fixtures/e2e.ts` ;
 4. le test d'écran `tests/e2e/<id>.spec.ts`.
 
 ## Les parcours critiques
@@ -77,22 +73,16 @@ Ils viennent du client (fiche de cadrage).
 
 | Parcours (`@journey-…`) | But | Résultat attendu | Écran |
 |---|---|---|---|
-| `connexion-profils` | Se connecter avec chaque profil et vérifier son comportement | standard_user arrive sur la page « Products » avec 6 produits ; locked_out_user reste sur la page de connexion avec « Epic sadface: Sorry, this user has been locked out. » ; les quatre autres profils arrivent sur « Products » et chacun montre son défaut connu. | `tests/e2e/connexion-profils.spec.ts` (passe 2) |
-| `liste-produits` | Lister les produits avec leur nom, leur prix et un bouton utilisable | La liste montre exactement les 6 produits du catalogue, chacun avec son nom et son prix ; cliquer sur « Add to cart » change le bouton en « Remove » et le compteur du panier augmente de un. | `tests/e2e/liste-produits.spec.ts` (passe 2) |
-| `tri-produits` | Trier les produits par nom et par prix | Pour « Name (A to Z) », « Name (Z to A) », « Price (low to high) » et « Price (high to low) », les 6 produits restent présents et sont dans l’ordre choisi. | `tests/e2e/tri-produits.spec.ts` (passe 2) |
-| `achat-complet` | Acheter un produit, du panier à la confirmation | Le récapitulatif montre le produit choisi et son prix, puis la page finale affiche « Thank you for your order! » et « Your order has been dispatched, and will arrive just as fast as the pony can get there! ». | `tests/e2e/achat-complet.spec.ts` (passe 2) |
-| `suppression-panier` | Supprimer un produit du panier | Le produit supprimé n’est plus dans le panier, l’autre y reste avec son prix, et le compteur du panier passe de 2 à 1. | `tests/e2e/suppression-panier.spec.ts` (passe 2) |
+| `connexion-profils` | Se connecter avec chaque profil et vérifier son comportement | standard_user arrive sur la page « Products » avec 6 produits ; locked_out_user reste sur la page de connexion avec « Epic sadface: Sorry, this user has been locked out. » ; les quatre autres profils arrivent sur « Products » et chacun montre son défaut connu. | `tests/e2e/connexion-profils.spec.ts` |
+| `liste-produits` | Lister les produits avec leur nom, leur prix et un bouton utilisable | La liste montre exactement les 6 produits du catalogue, chacun avec son nom et son prix ; cliquer sur « Add to cart » change le bouton en « Remove » et le compteur du panier augmente de un. | `tests/e2e/liste-produits.spec.ts` |
+| `tri-produits` | Trier les produits par nom et par prix | Pour « Name (A to Z) », « Name (Z to A) », « Price (low to high) » et « Price (high to low) », les 6 produits restent présents et sont dans l’ordre choisi. | `tests/e2e/tri-produits.spec.ts` |
+| `achat-complet` | Acheter un produit, du panier à la confirmation | Le récapitulatif montre le produit choisi et son prix, puis la page finale affiche « Thank you for your order! » et « Your order has been dispatched, and will arrive just as fast as the pony can get there! ». | `tests/e2e/achat-complet.spec.ts` |
+| `suppression-panier` | Supprimer un produit du panier | Le produit supprimé n’est plus dans le panier, l’autre y reste avec son prix, et le compteur du panier passe de 2 à 1. | `tests/e2e/suppression-panier.spec.ts` |
 
 ## Isolation des données
 
-Chaque test crée ses propres données (un projet, ses tâches…, avec un nom unique), ne travaille que
-dedans, puis les supprime, même s'il échoue. La base du client n'est **jamais vidée** : aucune remise à zéro, aucune
-donnée de démo modifiée. `scripts/donnees-restantes.ts` (passe 2) vérifie après chaque passage qu'il ne reste rien.
-
-**Limite** : tous les workers partagent le même compte de test. Une vue qui lit tout le compte (accueil, recherche,
-listes) voit aussi les données des autres tests en cours : un test n'y vérifie que ses propres données, retrouvées
-par leur nom unique, jamais un nombre total ni « la première ligne ». Un compte par worker lève cette limite
-(`workerAccounts` de la fiche).
+L'application n'a pas d'API : la session (un cookie) et le panier vivent dans le navigateur. Chaque test ouvre un
+navigateur neuf, donc deux tests en parallèle ne se voient jamais, même avec le même compte, et rien ne reste après eux.
 
 ## Les tags
 
@@ -115,5 +105,10 @@ instable se répare, ou part en `test.fixme` avec sa raison.
 
 ## Ce qu'il faut savoir sur l'application
 
-*(Pièges trouvés en écrivant la suite, à compléter : limites de connexion, durée des sessions, données cachées
-par l'interface, corbeille…)*
+- **La session dure 10 minutes.** Le projet `setup` la réutilise s'il lui reste plus de 5 minutes, sinon il se reconnecte.
+- **Les profils défectueux le sont exprès.** Leurs tests vérifient le défaut connu : ils échouent s'il disparaît.
+- **Les prix de `visual_user` sont tirés au hasard** à chaque chargement : le test vérifie qu'ils diffèrent du
+  catalogue, jamais une valeur.
+- **`performance_glitch_user`** : la liste doit mettre plus de 4 s et moins de 15 s (`data/profils.json`).
+- **L'ordre d'arrivée est déjà « Name (A to Z) »** : ce tri se vérifie après un autre.
+- **Deux produits coûtent $15.99** : pour un tri par prix, seule la suite des prix est imposée.

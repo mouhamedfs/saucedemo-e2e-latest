@@ -1,0 +1,15 @@
+{
+  "titreProduits": "Products",
+  "boutonAjouter": "Add to cart",
+  "boutonRetirer": "Remove",
+  "compteBloque": "Epic sadface: Sorry, this user has been locked out.",
+  "alerteTri": "Sorting is broken! This error has been reported to Backtrace.",
+  "commandeTitre": "Thank you for your order!",
+  "commandeTexte": "Your order has been dispatched, and will arrive just as fast as the pony can get there!",
+  "tris": {
+    "nomCroissant": "Name (A to Z)",
+    "nomDecroissant": "Name (Z to A)",
+    "prixCroissant": "Price (low to high)",
+    "prixDecroissant": "Price (high to low)"
+  }
+}

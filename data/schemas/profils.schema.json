@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "imageErreur",
+    "lenteur"
+  ],
+  "properties": {
+    "imageErreur": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lenteur": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimumMs",
+        "maximumMs"
+      ],
+      "properties": {
+        "minimumMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximumMs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

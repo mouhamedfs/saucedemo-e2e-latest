@@ -1,0 +1,4 @@
+{
+  "imageErreur": "sl-404",
+  "lenteur": { "minimumMs": 4000, "maximumMs": 15000 }
+}

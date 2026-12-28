@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acheteur",
+    "produit",
+    "total",
+    "produitRetire",
+    "produitGarde"
+  ],
+  "properties": {
+    "acheteur": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prenom",
+        "nom",
+        "codePostal"
+      ],
+      "properties": {
+        "prenom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codePostal": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "produit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "total": {
+      "type": "string",
+      "minLength": 1
+    },
+    "produitRetire": {
+      "type": "string",
+      "minLength": 1
+    },
+    "produitGarde": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
