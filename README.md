@@ -35,7 +35,7 @@ tests/
   e2e/              un fichier par parcours critique, joué par l'écran
 pages/              une page objet par écran traversé : ses éléments et ses gestes
 fixtures/           ce que reçoit un test, prêt à l'emploi
-  e2e.ts           les points d'entrée : un test importe l'un ou l'autre, rien d'autre
+  e2e.ts            le point d'entrée : un test importe ce fichier, rien d'autre
   pages.ts          toutes les pages objets
   roles.ts          les comptes, et le blocage de la télémétrie
   data.ts           le catalogue et les textes attendus
@@ -77,7 +77,7 @@ Ils viennent du client (fiche de cadrage).
 | `connexion-profils` | Se connecter avec chaque profil et vérifier son comportement | standard_user arrive sur la page « Products » avec 6 produits ; locked_out_user reste sur la page de connexion avec « Epic sadface: Sorry, this user has been locked out. » ; les quatre autres profils arrivent sur « Products » et chacun montre son défaut connu. | `tests/e2e/connexion-profils.spec.ts` |
 | `liste-produits` | Lister les produits avec leur nom, leur prix et un bouton utilisable | La liste montre exactement les 6 produits du catalogue, chacun avec son nom et son prix ; cliquer sur « Add to cart » change le bouton en « Remove » et le compteur du panier augmente de un. | `tests/e2e/liste-produits.spec.ts` |
 | `tri-produits` | Trier les produits par nom et par prix | Pour « Name (A to Z) », « Name (Z to A) », « Price (low to high) » et « Price (high to low) », les 6 produits restent présents et sont dans l’ordre choisi. | `tests/e2e/tri-produits.spec.ts` |
-| `achat-complet` | Acheter un produit, du panier à la confirmation | Le récapitulatif montre le produit choisi et son prix, puis la page finale affiche « Thank you for your order! » et « Your order has been dispatched, and will arrive just as fast as the pony can get there! ». | `tests/e2e/achat-complet.spec.ts` |
+| `achat-complet` | Acheter un produit, du panier à la confirmation | Le récapitulatif montre le produit choisi, son prix, le sous-total, la taxe et le total, puis la page finale affiche « Thank you for your order! » et « Your order has been dispatched, and will arrive just as fast as the pony can get there! ». | `tests/e2e/achat-complet.spec.ts` |
 | `suppression-panier` | Supprimer un produit du panier | Le produit supprimé n’est plus dans le panier, l’autre y reste avec son prix, et le compteur du panier passe de 2 à 1. | `tests/e2e/suppression-panier.spec.ts` |
 
 ## Isolation des données
@@ -113,3 +113,19 @@ instable se répare, ou part en `test.fixme` avec sa raison.
 - **`performance_glitch_user`** : la liste doit mettre plus de 4 s et moins de 15 s (`data/profils.json`).
 - **L'ordre d'arrivée est déjà « Name (A to Z) »** : ce tri se vérifie après un autre.
 - **Deux produits coûtent $15.99** : pour un tri par prix, seule la suite des prix est imposée.
+
+## Défauts vus et non testés
+
+Le client a choisi de vérifier **un seul défaut par profil**. Ces autres défauts, eux aussi voulus par le site de
+démonstration, ont été vus en enregistrant les parcours. Aucun test ne les surveille :
+
+- `problem_user` : trois tris ne changent pas l'ordre, trois produits ne s'ajoutent pas au panier, « Remove » est sans
+  effet, et le nom de famille ne peut pas être saisi, ce qui bloque la commande ;
+- `error_user` : trois produits ne s'ajoutent pas au panier, « Remove » est sans effet, et « Finish » ne termine pas la
+  commande.
+
+## Ajouter un test
+
+Les règles sont dans [`AGENTS.md`](AGENTS.md), et la méthode dans
+[`.claude/skills/doctest-ajouter-test/`](.claude/skills/doctest-ajouter-test/SKILL.md). Elles valent pour une personne comme
+pour un agent.
