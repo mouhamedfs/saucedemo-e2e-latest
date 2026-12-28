@@ -4,12 +4,14 @@
   "scripts": {
     "test": "playwright test",
     "test:pr": "playwright test --grep @pr",
-    "liste": "playwright test --list"
+    "liste": "playwright test --list",
+    "allure": "npx --yes allure-commandline serve allure-results"
   },
   "devDependencies": {
     "@playwright/test": "1.60.0",
     "@types/node": "^22.19.19",
     "ajv": "^8.20.0",
+    "allure-playwright": "^3.11.1",
     "typescript": "^5.9.3"
   }
 }

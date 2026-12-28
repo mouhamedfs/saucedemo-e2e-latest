@@ -1,0 +1,55 @@
+# Suite Playwright : @pr sur chaque PR, @pr et @regression chaque nuit. Aucun retry, aucun --workers :
+# le parallélisme se règle dans playwright.config.ts. Secrets à déclarer dans Settings > Secrets : BASE_URL, SAUCE_STANDARD_USER, SAUCE_PASSWORD, SAUCE_LOCKED_OUT_USER, SAUCE_PROBLEM_USER, SAUCE_PERFORMANCE_GLITCH_USER, SAUCE_ERROR_USER, SAUCE_VISUAL_USER.
+name: Tests Playwright
+
+on:
+  pull_request:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: tests-playwright-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    # Image fixée : la dernière image Ubuntu de GitHub (26.04 en décembre 2026) peut être inconnue de la version
+    # figée de Playwright (retour #58 du Setup Vikunja).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      BASE_URL: ${{ secrets.BASE_URL }}
+      SAUCE_STANDARD_USER: ${{ secrets.SAUCE_STANDARD_USER }}
+      SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+      SAUCE_LOCKED_OUT_USER: ${{ secrets.SAUCE_LOCKED_OUT_USER }}
+      SAUCE_PROBLEM_USER: ${{ secrets.SAUCE_PROBLEM_USER }}
+      SAUCE_PERFORMANCE_GLITCH_USER: ${{ secrets.SAUCE_PERFORMANCE_GLITCH_USER }}
+      SAUCE_ERROR_USER: ${{ secrets.SAUCE_ERROR_USER }}
+      SAUCE_VISUAL_USER: ${{ secrets.SAUCE_VISUAL_USER }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Tests @pr (chaque PR)
+        if: github.event_name == 'pull_request'
+        run: npx playwright test --grep @pr
+      - name: Tests @pr et @regression (chaque nuit)
+        if: github.event_name != 'pull_request'
+        run: npx playwright test --grep "@pr|@regression"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-results
+          path: allure-results/
+          retention-days: 14

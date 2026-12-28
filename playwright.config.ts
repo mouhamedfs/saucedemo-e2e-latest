@@ -12,7 +12,7 @@ export default defineConfig({
   // Le rapport dit quel commit il a joué : la restitution refuse un rapport sans commit, ou d'un autre commit.
   captureGitInfo: { commit: true },
   fullyParallel: true,
-  reporter: [['html', { open: 'never' }], ['json', { outputFile: 'rapports/report.json' }]],
+  reporter: [['html', { open: 'never' }], ['allure-playwright', { resultsDir: 'allure-results' }], ['json', { outputFile: 'rapports/report.json' }]],
   use: {
     baseURL: BASE_URL,
     trace: 'retain-on-failure',

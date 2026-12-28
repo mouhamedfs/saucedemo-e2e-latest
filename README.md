@@ -23,6 +23,7 @@ npx playwright test
 | `npx playwright test --grep @pr` | les tests de chaque PR |
 | `npx playwright test --grep @journey-connexion-profils` | un parcours seul |
 | `npx playwright show-report` | le rapport du dernier passage |
+| `npm run allure` | le rapport Allure du dernier passage (demande Java) |
 
 Les variables à remplir sont listées dans [`.env.example`](.env.example).
 
