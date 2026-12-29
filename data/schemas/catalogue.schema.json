@@ -11,6 +11,8 @@
       "minItems": 1,
       "uniqueItems": true,
       "items": {
+        "title": "Produit",
+        "description": "`image` : nom du fichier sans l'empreinte ajoutée à chaque publication du site.",
         "type": "object",
         "additionalProperties": false,
         "required": [

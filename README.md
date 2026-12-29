@@ -23,6 +23,8 @@ npx playwright test
 | `npx playwright test --grep @pr` | les tests de chaque PR |
 | `npx playwright test --grep @journey-connexion-profils` | un parcours seul |
 | `npx playwright show-report` | le rapport du dernier passage |
+| `npm run types` | réécrit les types des jeux de données (`data/types/`) depuis leurs schémas |
+| `npm run typecheck` | vérifie les types de toute la suite, et que `data/types/` est à jour (la CI le lance avant les tests) |
 | `npm run allure` | le rapport Allure du dernier passage (demande Java) |
 
 Les variables à remplir sont listées dans [`.env.example`](.env.example).
@@ -38,10 +40,11 @@ fixtures/           ce que reçoit un test, prêt à l'emploi
   e2e.ts            le point d'entrée : un test importe ce fichier, rien d'autre
   pages.ts          toutes les pages objets
   roles.ts          les comptes, et le blocage de la télémétrie
-  data.ts           le catalogue et les textes attendus
+  data.ts           les jeux de données (`data.<domaine>`), en lecture seule
   parcours/         les valeurs attendues de chaque parcours
 outils/             le reste : variables d’environnement, chargement des jeux de données
-data/               les jeux de données, un JSON par domaine, vérifié par son schéma (data/schemas/)
+data/               les jeux de données, un JSON par domaine, vérifié par son schéma (data/schemas/), dont vient son type (data/types/)
+scripts/            types des jeux de données
 ```
 
 Trois règles tiennent l'ensemble :
@@ -64,7 +67,7 @@ Exemple : le parcours `suppression-panier` (`tests/e2e/suppression-panier.spec.t
 
 **Écrire un nouveau parcours**, dans cet ordre :
 1. les pages objets manquantes dans `pages/`, ajoutées à `fixtures/pages.ts` ;
-2. les données dans `data/<domaine>.json` et leur schéma ;
+2. les données dans `data/<domaine>.json` et leur schéma, puis `npm run types` ;
 3. une fixture dans `fixtures/parcours/<id>.ts` qui donne les valeurs attendues, ajoutée à `fixtures/e2e.ts` ;
 4. le test d'écran `tests/e2e/<id>.spec.ts`.
 
@@ -104,7 +107,7 @@ tests. Les tags s'écrivent en clair dans le fichier, pour se lire sans lancer l
 ## La CI
 
 La CI choisie (`github-actions`) lance `@pr` sur chaque PR, et `@pr` et `@regression` chaque nuit. Les secrets à déclarer sont les
-mêmes variables que `.env.example`. Aucune relance automatique d'un test qui échoue (`retries: 0`) : un test
+mêmes variables que `.env.example`. Avant les tests, elle vérifie les types (`npm run typecheck`). Aucune relance automatique d'un test qui échoue (`retries: 0`) : un test
 instable se répare, ou part en `test.fixme` avec sa raison. Aucun test n'est encore `@regression` : la nuit rejoue donc
 les mêmes tests que les PR. Une PR venue d'un fork ne reçoit pas les secrets : sa CI échoue.
 

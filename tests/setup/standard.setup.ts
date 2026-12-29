@@ -12,10 +12,10 @@ function encoreValable(): boolean {
   return !!session && session.expires - Date.now() / 1000 > MARGE_SECONDES;
 }
 
-setup('session du compte standard', async ({ page, connexion, produits, comptes, textes }) => {
+setup('session du compte standard', async ({ page, connexion, produits, comptes, data }) => {
   if (encoreValable()) return;
   await connexion.ouvrir();
   await connexion.seConnecter(comptes.standard());
-  await expect(produits.titreText).toHaveText(textes.titreProduits);
+  await expect(produits.titreText).toHaveText(data.textes.titreProduits);
   await page.context().storageState({ path: SESSION });
 });

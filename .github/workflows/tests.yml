@@ -34,6 +34,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Types et jeux de données
+        run: npm run typecheck
       - run: npx playwright install --with-deps chromium
       - name: Tests @pr (chaque PR)
         if: github.event_name == 'pull_request'
