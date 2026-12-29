@@ -34,8 +34,10 @@ personne ou par un agent (Claude Code, Cursor, Copilot, Codex). Pour écrire un 
    méthode de page (`ouvrir()`), comme les sélecteurs. Le README de la suite explique tout cela, avec un
    parcours suivi de bout en bout.
 5. **Aucune donnée en dur** dans un test, une page objet ou une fixture : les valeurs sont dans `data/`
-   (un JSON par domaine, un schéma par fichier), lues par la fixture `data`. Une page objet reçoit les
-   valeurs en paramètre. Jamais de secret dans un JSON.
+   (un JSON par domaine, un schéma par fichier), lues par la fixture `data` (`data.<domaine>`, dans
+   `fixtures/data.ts`), en lecture seule : pour trier, on copie. Le type d'une donnée vient de son schéma, jamais
+   écrit à la main : après un changement dans `data/schemas/`, `npm run types`, puis `data/types/` se commite avec.
+   `npm run typecheck` passe avant toute PR (la CI le lance). Une page objet reçoit les valeurs en paramètre. Jamais de secret dans un JSON.
 6. **Chaque test crée ses données par l'API et les supprime**, suppression vérifiée
    (`supprimerOuSignaler`). Aucun identifiant en dur, aucune dépendance entre tests. Une ressource que le
    test consomme sans pouvoir la recréer (stock, quota, créneau…) se prend une par worker

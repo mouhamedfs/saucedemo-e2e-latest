@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Ce que montre chaque profil défectueux, validé par le client le 28/12/2026.",
   "type": "object",
   "additionalProperties": false,
   "required": [

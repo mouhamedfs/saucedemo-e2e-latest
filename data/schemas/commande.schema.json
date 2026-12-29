@@ -13,6 +13,7 @@
   ],
   "properties": {
     "acheteur": {
+      "title": "Acheteur",
       "type": "object",
       "additionalProperties": false,
       "required": [

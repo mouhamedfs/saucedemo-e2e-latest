@@ -1,12 +1,13 @@
-import { test as base } from '@playwright/test';
-import { chargerData } from '../../outils/chargement-data';
-import { Acheteur, Produit, produitNomme } from '../data';
+import { Produit, produitNomme } from '../../outils/catalogue';
+import type { Donnees } from '../../outils/chargement-data';
+import { test as base } from '../data';
 
-export type Achat = { acheteur: Acheteur; produit: Produit; sousTotal: string; taxe: string; total: string; compteur: string };
+type Commande = Donnees['commande'];
+export type Achat = Pick<Commande, 'acheteur' | 'sousTotal' | 'taxe' | 'total'> & { produit: Produit; compteur: string };
 
 export const test = base.extend<{ achat: Achat }>({
-  achat: async ({}, use) => {
-    const d = chargerData<{ acheteur: Acheteur; produit: string; sousTotal: string; taxe: string; total: string }>('commande');
-    await use({ acheteur: d.acheteur, produit: produitNomme(d.produit), sousTotal: d.sousTotal, taxe: d.taxe, total: d.total, compteur: String([d.produit].length) });
+  achat: async ({ data }, use) => {
+    const { acheteur, produit, sousTotal, taxe, total } = data.commande;
+    await use({ acheteur, produit: produitNomme(data.catalogue.produits, produit), sousTotal, taxe, total, compteur: String([produit].length) });
   },
 });

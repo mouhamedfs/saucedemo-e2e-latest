@@ -60,8 +60,8 @@ traite la suite comme une autre suite et dis-le dans ta note.
    action de l'utilisateur, nommée par l'intention (`ajouterAuPanier()`), sélecteurs par rôle, libellé ou
    attribut de test.
 5. Les données : les valeurs connues vont dans `data/<domaine>.json` (ajoute le champ au schéma
-   `data/schemas/<domaine>.schema.json`), jamais dans la spec ni dans la page objet. La fixture du
-   parcours (`fixtures/parcours/<id>.ts`) ou le terrain API (`fixtures/terrains-api/`) les lit par la fixture `data`, crée la donnée par l'API, et la
+   `data/schemas/<domaine>.schema.json`, puis `npm run types` : le type vient du schéma), jamais dans la spec ni dans la page objet. La fixture du
+   parcours (`fixtures/parcours/<id>.ts`) ou le terrain API (`fixtures/terrains-api/`) les lit par la fixture `data` (`import { test as base } from '../data'`), crée la donnée par l'API, et la
    supprime à la fin avec `supprimerOuSignaler`. La page objet reçoit les valeurs en paramètre ; un nom de
    champ se type par l'union des noms acceptés (`champ(nom: 'ville' | 'pays')`). Une ressource consommée
    que le test ne peut pas recréer se prend une par worker (`testInfo.parallelIndex`).

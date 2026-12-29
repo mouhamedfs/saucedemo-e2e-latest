@@ -5,13 +5,16 @@
     "test": "playwright test",
     "test:pr": "playwright test --grep @pr",
     "liste": "playwright test --list",
-    "allure": "npx --yes allure-commandline serve allure-results"
+    "allure": "npx --yes allure-commandline serve allure-results",
+    "types": "node scripts/types-data.mjs",
+    "typecheck": "node scripts/types-data.mjs --verifier && tsc --noEmit"
   },
   "devDependencies": {
     "@playwright/test": "1.60.0",
     "@types/node": "^22.19.19",
     "ajv": "^8.20.0",
     "allure-playwright": "^3.11.1",
+    "json-schema-to-typescript": "15.0.4",
     "typescript": "^5.9.3"
   }
 }
